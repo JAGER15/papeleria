@@ -1,1 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papelería Minimalista</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
 
+    <header>
+        <h1>Papelería.</h1>
+        <span>10 Productos</span>
+    </header>
+
+    <main class="products-grid">
+        <div class="product-card">
+            <div class="product-emoji">📓</div>
+            <div class="product-title">Cuaderno de Malla</div>
+            <div class="product-price">$12.00</div>
+            <button onclick="openCheckout('Cuaderno de Malla', '$12.00')">Comprar</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-emoji">✏️</div>
+            <div class="product-title">Set de Lápices HB</div>
+            <div class="product-price">$6.00</div>
+            <button onclick="openCheckout('Set de Lápices HB', '$6.00')">Comprar</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-emoji">🖋️</div>
+            <div class="product-title">Pluma Estilográfica</div>
+            <div class="product-price">$25.00</div>
+            <button onclick="openCheckout('Pluma Estilográfica', '$25.00')">Comprar</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-emoji">✂️</div>
+            <div class="product-title">Tijeras de Acero</div>
+            <div class="product-price">$9.00</div>
+            <button onclick="openCheckout('Tijeras de Acero', '$9.00')">Comprar</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-emoji">📌</div>
+            <div class="product-title">Set de Chinches</div>
+            <div class="product-price">$4.00</div>
+            <button onclick="openCheckout('Set de Chinches', '$4.00')">Comprar</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-emoji">📎</div>
+            <div class="product-title">Clips Metálicos</div>
+            <div class="product-price">$3.00</div>
+            <button onclick="openCheckout('Clips Metálicos', '$3.00')">Comprar</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-emoji">📏</div>
+            <div class="product-title">Regla de Aluminio</div>
+            <div class="product-price">$7.00</div>
+            <button onclick="openCheckout('Regla de Aluminio', '$7.00')">Comprar</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-emoji">📝</div>
+            <div class="product-title">Notas Adhesivas</div>
+            <div class="product-price">$5.00</div>
+            <button onclick="openCheckout('Notas Adhesivas', '$5.00')">Comprar</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-emoji">🎨</div>
+            <div class="product-title">Set de Acuarelas</div>
+            <div class="product-price">$18.00</div>
+            <button onclick="openCheckout('Set de Acuarelas', '$18.00')">Comprar</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-emoji">📂</div>
+            <div class="product-title">Carpeta Organizadora</div>
+            <div class="product-price">$10.00</div>
+            <button onclick="openCheckout('Carpeta Organizadora', '$10.00')">Comprar</button>
+        </div>
+    </main>
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeCheckout()">&times;</button>
+            
+            <div id="paymentSection">
+                <h2>Pago con Tarjeta</h2>
+                <p class="order-summary" id="productDetails">Producto: -</p>
+                
+                <form id="paymentForm" onsubmit="processPayment(event)">
+                    <div class="form-group">
+                        <label for="cardName">Nombre Completo</label>
+                        <input type="text" id="cardName" required placeholder="Juan Pérez">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cardNumber">Número de Tarjeta</label>
+                        <input type="text" id="cardNumber" required placeholder="0000 0000 0000 0000" maxlength="19">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Dirección de Envío</label>
+                        <input type="text" id="address" required placeholder="Calle Principal #123">
+                    </div>
+
+                    <button type="submit">Pagar Ahora</button>
+                </form>
+            </div>
+
+            <div class="success-message" id="successSection">
+                <h3>¡Gracias por tu compra!</h3>
+                <p>Compra procesada correctamente.</p>
+                <div class="time-badge">
+                    Llegará en: <span id="deliveryTime"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
